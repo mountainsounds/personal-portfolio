@@ -44,12 +44,76 @@
   }
 }
 
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: -0.8rem -0.55rem;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  color: light-dark(var(--ink), #ffd899);
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    color 400ms;
+  &:hover {
+    background: var(--tag);
+  }
+  .theme-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .day-only {
+    display: var(--day-display);
+  }
+  .night-only {
+    display: var(--night-display);
+  }
+  .disk,
+  .shadow,
+  .rays,
+  .spark {
+    transform-origin: center;
+    transition:
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms;
+  }
+  .shadow {
+    transform: translate(calc(14px * var(--night)), calc(-14px * var(--night)));
+  }
+  .disk {
+    transform: scale(calc(1 - var(--night) * 0.4));
+  }
+  .rays {
+    transform: rotate(calc((var(--night) - 1) * 60deg))
+      scale(calc(0.35 + var(--night) * 0.65));
+    opacity: var(--night);
+  }
+  .spark {
+    transform-box: fill-box;
+    transform: scale(calc(1 - var(--night)));
+  }
+}
+
 @media (max-width: 740px) {
   .header {
     min-height: 4.75rem;
     nav {
-      gap: clamp(0.8rem, 4vw, 1.5rem);
+      gap: clamp(0.7rem, 3vw, 1.5rem);
       font-size: 0.925rem;
+    }
+  }
+  .theme-toggle {
+    margin-inline: -0.25rem -0.625rem;
+    svg {
+      width: 1.5rem;
     }
   }
   .wordmark {
@@ -71,7 +135,7 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 410px) {
   .header nav {
     gap: 0.7rem;
     font-size: 0.875rem;
@@ -84,5 +148,21 @@
     .arrow {
       display: none;
     }
+  }
+}
+
+@media (max-width: 368px) {
+  .header {
+    margin-inline: -0.25rem;
+  }
+  .header nav {
+    gap: 0.5rem;
+    font-size: 0.825rem;
+  }
+  .wordmark svg {
+    width: 1.9rem;
+  }
+  .contact-link {
+    padding-inline: 0.45rem;
   }
 }

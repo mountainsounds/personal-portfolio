@@ -1,12 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import ClimbingPrint from "@/components/climbing-print";
 import { Arrow } from "@/components/icons";
 import ProjectCard from "@/components/project-card";
 import SiteShell from "@/components/site-shell";
 import SocialLinks from "@/components/social-links";
 import { projects } from "@/content/projects";
-import climber from "@/public/on-the-rock.png";
 
 export default function HomePage() {
   return (
@@ -30,14 +29,7 @@ export default function HomePage() {
             <SocialLinks />
           </div>
         </div>
-        <div className="hero__art">
-          <Image
-            src={climber}
-            sizes="(max-width: 740px) 100vw, (max-width: 1340px) 50vw, 670px"
-            alt="A climber in a red shirt reaches up a granite ridge. The orange rope runs through an alpine draw on a cam below him."
-            preload
-          />
-        </div>
+        <ClimbingPrint />
       </section>
 
       <section className="selected" aria-labelledby="selected-title">

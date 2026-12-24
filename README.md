@@ -5,7 +5,7 @@ on Vercel at [mtnsounds.com](https://mtnsounds.com).
 
 ## Stack
 
-- **Next.js 16** with the App Router. Only the contact form needs a client component.
+- **Next.js 16** with the App Router. The theme switch and contact form are client components.
 - **React 19**, **TypeScript** (strict)
 - **Sass** modules in `styles/`. Each component or page keeps its responsive styles in the same file.
 - **Newsreader** and **DM Sans** from Fontsource. The Latin variable fonts and their licenses live in `app/fonts/`.

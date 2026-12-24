@@ -42,15 +42,15 @@
 }
 
 .project-card__art--mareva-millarc {
-  background: #dac4ae;
+  background: light-dark(#dac4ae, #5d4840);
 }
 
 .project-card__art--wolk-for-senate {
-  background: #b9cbb9;
+  background: light-dark(#b9cbb9, #354e48);
 }
 
 .project-card__art--algo {
-  background: #becbd7;
+  background: light-dark(#becbd7, #35485b);
   .project-card__window span {
     background: #24292d;
     color: #64686d;
@@ -58,7 +58,7 @@
 }
 
 .project-card__art--personal-portfolio {
-  background: #ecc5a9;
+  background: light-dark(#ecc5a9, #674538);
 }
 
 .project-card__window {

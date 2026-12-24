@@ -195,12 +195,16 @@ export const projects: Project[] = [
         body: "The old home page typed those words one letter at a time. If you came looking for a software engineer, you had to wait for “Climber” to finish. Turns out two sentences do the job.",
       },
       {
+        title: "After dark",
+        body: "The day and night scenes on the home page share a single drawing. A cutout along the ridge lets the sun slip behind the peaks. An SVG filter turns the granite blue and leaves the rope orange. If your device is set to reduce motion, the scene changes instantly.",
+      },
+      {
         title: "Back to HTML",
         body: "That first page grew into a React app. The 2026 version uses the Next.js App Router with React 19 and TypeScript. Next.js builds each page ahead of time, so your browser still gets a page of HTML.",
       },
       {
         title: "Straight to my inbox",
-        body: "The contact form is the only part of the site that needs its own client-side code. Resend emails me your note with your address in the reply field. The conversation stays in email, so the site doesn’t need a database.",
+        body: "Resend emails me your note from the contact form with your address in the reply field. From there it’s an ordinary email conversation. The site doesn’t need a database.",
       },
     ],
     gallery: [

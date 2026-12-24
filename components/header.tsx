@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Arrow } from "@/components/icons";
 import type { PageId } from "@/components/site-shell";
+import ThemeToggle from "@/components/theme-toggle";
 
 const pages = [
   { id: "projects", title: "Projects" },
@@ -42,6 +43,7 @@ export default function Header({ page }: { page: PageId }) {
             {id === "contact" && <Arrow direction="up-right" />}
           </Link>
         ))}
+        <ThemeToggle />
       </nav>
     </header>
   );

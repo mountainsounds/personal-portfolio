@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+  <!-- Follow the skyline of on-the-rock.png. Let the print trail off into the paper. -->
+  <defs>
+    <linearGradient id="valley" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".42"/>
+      <stop offset=".42" stop-color="white" stop-opacity=".58"/>
+      <stop offset="1" stop-color="white" stop-opacity=".23"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".13" stop-color="white"/>
+      <stop offset=".88" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="foot" cx=".48" cy=".34" r=".66">
+      <stop offset=".79" stop-color="white"/>
+      <stop offset=".93" stop-color="white" stop-opacity=".42"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slope" x2=".9" y2=".535">
+      <stop offset=".81" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="sides">
+      <rect width="1536" height="1024" fill="url(#edge)"/>
+    </mask>
+    <mask id="base">
+      <rect width="1536" height="1024" fill="url(#foot)"/>
+    </mask>
+    <mask id="right">
+      <rect width="1536" height="1024" fill="url(#slope)"/>
+    </mask>
+  </defs>
+  <g mask="url(#sides)">
+    <g mask="url(#base)">
+      <path fill="url(#valley)" d="M0 473 44 460 64 447 88 451 118 429 132 434 158 416 171 430 194 427 221 445 236 433 248 438 280 414 296 419 315 406 328 410 361 454 370 450 405 477 421 490 449 505 475 497 492 488 511 493 545 473 572 495 582 489 619 514 660 532 680 522 714 533 739 535 790 555 870 580 503 1024H0Z"/>
+      <g mask="url(#right)">
+        <path fill="white" d="M393 1024 476 930 513 905 555 852 594 823 623 787 646 770 704 675 735 642 757 623 785 574 811 523 831 482 826 474 829 462 807 445 810 433 823 411 837 379 863 350 850 346 845 334 848 318 859 309 877 307 888 326 897 332 912 324 918 310 949 271 963 241 975 234 983 217 1007 196 1026 162 1061 152 1101 122 1118 124 1147 106 1171 114 1194 89 1221 79 1243 55 1267 44 1292 18 1309 28 1326 26 1344 49 1371 35 1381 44 1386 80 1385 120 1401 112 1408 117 1433 88 1443 90 1459 108 1468 114 1464 153 1472 171 1463 200 1464 231 1441 289 1467 283 1481 294 1501 313 1484 398 1456 476 1536 515V1024Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

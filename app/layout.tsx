@@ -30,7 +30,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply a saved choice before the browser paints the page. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const theme = localStorage.getItem("theme");
+              if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+            } catch {}`,
+          }}
+        />
+      </head>
       <body className={`${sans.variable} ${serif.variable}`}>{children}</body>
     </html>
   );

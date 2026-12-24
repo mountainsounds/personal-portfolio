@@ -1,4 +1,8 @@
 :root {
+  color-scheme: light;
+  --night: 0;
+  --night-display: none;
+  --day-display: inline;
   --paper: #faf8f2;
   --ink: #1e1e1a;
   --body: #45453e;
@@ -6,8 +10,38 @@
   --rule: #d5d2c7;
   --accent: #f34e25;
   --rust: #ac3516;
+  --selection: #ffccb7;
+  --field: #fffefb;
+  --tag: #edeae1;
   --gutter: max(6%, 1.25rem);
   --section-space: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+@mixin night {
+  color-scheme: dark;
+  --night: 1;
+  --night-display: inline;
+  --day-display: none;
+  --paper: #111c26;
+  --ink: #f6f0e3;
+  --body: #c7d1d6;
+  --muted: #a3b5bf;
+  --rule: #344655;
+  --accent: #ff7849;
+  --rust: #ff9a70;
+  --selection: #76422f;
+  --field: #192934;
+  --tag: #243644;
+}
+
+:root[data-theme="dark"] {
+  @include night;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include night;
+  }
 }
 
 *,
@@ -24,6 +58,37 @@ body {
   background: var(--paper);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+}
+
+body,
+p,
+.inline-link,
+.skills dd,
+.skills .tools,
+.contact__form :is(input, textarea) {
+  transition:
+    background-color 440ms 100ms,
+    color 300ms 140ms;
+}
+
+.header,
+.site-footer,
+.project__story,
+.selected,
+.skills,
+.skills dl > div {
+  transition: border-color 440ms 100ms;
+}
+
+.project__tools li,
+.project-card__art {
+  transition: background-color 440ms 100ms;
+}
+
+.text-link,
+.contact-link,
+.social a {
+  color: var(--ink);
 }
 
 .site {
@@ -88,7 +153,7 @@ ol {
 
 ::selection {
   color: var(--ink);
-  background: #ffccb7;
+  background: var(--selection);
 }
 
 :focus-visible {
