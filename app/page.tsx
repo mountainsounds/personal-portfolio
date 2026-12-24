@@ -1,32 +1,57 @@
 import Image from "next/image";
+import Link from "next/link";
 
-import NavLink from "@/components/nav-link";
+import { Arrow } from "@/components/icons";
+import ProjectCard from "@/components/project-card";
 import SiteShell from "@/components/site-shell";
-import TypingEffect from "@/components/typing-effect";
-import homeHero from "@/public/homeHero.jpg";
+import SocialLinks from "@/components/social-links";
+import { projects } from "@/content/projects";
+import climber from "@/public/on-the-rock.png";
 
 export default function HomePage() {
   return (
     <SiteShell page="home">
-      <section id="showcase">
-        {/* next/image instead of a CSS background: AVIF/srcset + blur-up. */}
+      <section className="hero">
+        <div className="hero__intro">
+          <h1>
+            Zack Sawyer<span className="period">.</span>
+          </h1>
+          <p>
+            I’m a software engineer at{" "}
+            <Link href="/skills" className="inline-link">
+              HubSpot
+            </Link>
+            . Before I wrote code for a living, I taught people to climb.
+          </p>
+          <div className="hero__links">
+            <Link href="/about" className="button">
+              More about me <Arrow />
+            </Link>
+            <SocialLinks />
+          </div>
+        </div>
         <Image
-          src={homeHero}
-          alt=""
-          fill
-          priority
-          placeholder="blur"
-          sizes="100vw"
-          className="hero-bg"
+          className="hero__art"
+          src={climber}
+          sizes="(max-width: 740px) 100vw, (max-width: 1340px) 50vw, 670px"
+          alt="A climber in a red shirt reaching for a hold high above an alpine valley."
+          preload
         />
-        <div className="showcase__content">
-          <h1 className="showcase__content--title">Zack Sawyer</h1>
-          <TypingEffect />
-          <NavLink
-            src="/projects"
-            name="My Work"
-            className="showcase__content--link"
-          />
+      </section>
+
+      <section className="selected" aria-labelledby="selected-title">
+        <div className="selected__heading">
+          <h2 id="selected-title">Selected work</h2>
+          <Link className="text-link" href="/projects">
+            All projects <Arrow />
+          </Link>
+        </div>
+        <div className="project-grid">
+          {projects
+            .filter((project) => project.featured)
+            .map((project) => (
+              <ProjectCard key={project.slug} project={project} featured />
+            ))}
         </div>
       </section>
     </SiteShell>

@@ -7,27 +7,23 @@ import { projects } from "@/content/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected work by Zack Sawyer — full-stack web apps and interactive demos.",
+    "A Vermont Senate campaign, five animated algorithms, and the history of mtnsounds.com.",
 };
 
 export default function ProjectsPage() {
   return (
     <SiteShell page="projects">
-      <section id="work">
-        <header className="work__intro">
-          <p className="work__intro--eyebrow">Selected work</p>
-          <h1 className="work__intro--title">Projects</h1>
-          <p className="work__intro--lede">
-            A few things I&apos;ve designed and built outside the day job.
-          </p>
-        </header>
-
-        <div className="work__grid">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
+      <header className="page-heading">
+        <h1>
+          Projects<span className="period">.</span>
+        </h1>
+        <p>Things I’ve built outside of HubSpot.</p>
+      </header>
+      <div className="project-grid project-grid--all">
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </div>
     </SiteShell>
   );
 }

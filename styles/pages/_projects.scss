@@ -1,161 +1,105 @@
-section#work {
-  padding: calc(2.5rem + 2vw) calc(1.5rem + 2vw) calc(4rem + 3vw);
-}
-
-/********************* Intro **************************/
-.work__intro {
-  max-width: 108rem;
-  margin: 0 auto 4.5rem;
-  padding: 0 0.5rem;
-
-  &--eyebrow {
-    font-family: var(--font-ibm-plex-mono), monospace;
-    font-size: 1.4rem;
-    letter-spacing: 0.15rem;
-    text-transform: uppercase;
-    font-weight: 500;
-    color: var(--secondary-color);
-  }
-
-  &--title {
-    font-family: var(--font-ibm-plex-serif), Georgia, serif;
-    font-size: calc(3.5rem + 2vw);
-    font-weight: 600;
-    line-height: 1.05;
-    color: #fff;
-    margin: 0.6rem 0 1.4rem;
-  }
-
-  &--lede {
-    font-size: 1.9rem;
-    line-height: 1.6;
-    max-width: 58rem;
-    color: var(--ink-soft);
-  }
-}
-
-/********************* Card grid **************************/
-.work__grid {
-  max-width: 108rem;
-  margin: 0 auto;
+.project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(33rem, 1fr));
-  gap: calc(2rem + 1vw);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem clamp(1.5rem, 2.6vw, 2.25rem);
 }
 
-.work__card {
-  display: flex;
-  flex-direction: column;
-  background-color: #fffdf8;
-  color: #21201d;
-  border-radius: 1.4rem;
-  overflow: hidden;
-  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-
-  &--media {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background-color: #e9e6df;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      transition: transform 0.45s ease;
-    }
+@media (min-width: 1080px) {
+  .project-grid--all {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 2vw, 2rem);
   }
+}
 
-  &--body {
+.project-card {
+  h2,
+  h3 {
     display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 2.2rem 2.2rem 2.4rem;
-  }
-
-  &--year {
-    font-family: var(--font-ibm-plex-mono), monospace;
-    font-size: 1.3rem;
-    letter-spacing: 0.1rem;
-    text-transform: uppercase;
-    font-weight: 500;
-    color: var(--tertiary-color);
-  }
-
-  &--title {
-    font-family: var(--font-ibm-plex-serif), Georgia, serif;
-    font-size: 2.6rem;
-    font-weight: 600;
-    line-height: 1.15;
-    color: var(--primary-color);
-    margin: 0.4rem 0 0.8rem;
-  }
-
-  &--tagline {
-    font-size: 1.6rem;
-    line-height: 1.55;
-    color: #4a4a45;
-    margin-bottom: 1.8rem;
-  }
-
-  &--stack {
-    display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 0.6rem;
-    margin-top: auto;
-    margin-bottom: 1.8rem;
-
-    li {
-      font-size: 1.2rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 100px;
-      background-color: rgba(1, 77, 78, 0.09);
-      color: var(--primary-color);
-      white-space: nowrap;
-    }
-
-    &__more {
-      background-color: transparent;
-      color: #8a8a80;
+    font-size: clamp(1.7rem, 2.3vw, 2.15rem);
+    margin-top: 1.65rem;
+    letter-spacing: -0.035em;
+    .arrow {
+      margin-bottom: 0.18em;
     }
   }
-
-  &--cta {
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: 0.05rem;
-    text-transform: uppercase;
-    color: var(--secondary-color);
-
-    span {
-      display: inline-block;
-      transition: transform 0.3s ease;
+  p {
+    margin-top: 0.5rem;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    max-width: 47ch;
+  }
+  &:hover {
+    .arrow {
+      color: var(--rust);
+      transform: translateX(4px);
     }
-  }
-
-  &:hover,
-  &:focus-visible {
-    transform: translateY(-0.6rem);
-    box-shadow: 0 1.8rem 3.5rem rgba(0, 0, 0, 0.28);
-  }
-
-  &:hover .work__card--media img,
-  &:focus-visible .work__card--media img {
-    transform: scale(1.04);
-  }
-
-  &:hover .work__card--cta span,
-  &:focus-visible .work__card--cta span {
-    transform: translateX(0.4rem);
+    .project-card__window {
+      transform: translateY(-1.6%);
+    }
   }
 }
 
-@media screen and (max-width: 610px) {
-  .work__grid {
-    grid-template-columns: 1fr;
+.project-card__art {
+  padding: 7.5% 7.5% 0;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  aspect-ratio: 1.64;
+  container-type: inline-size;
+}
+
+.project-card__art--wolk-for-senate {
+  background: #b9cbb9;
+}
+
+.project-card__art--algo {
+  background: #becbd7;
+  .project-card__window span {
+    background: #24292d;
+    color: #64686d;
+  }
+}
+
+.project-card__art--personal-portfolio {
+  background: #ecc5a9;
+}
+
+.project-card__window {
+  box-shadow:
+    0 0.7rem 1.75rem rgba(26, 23, 19, 0.17),
+    0 0 0 1px rgba(26, 23, 19, 0.05);
+  border-radius: 1.6cqw 1.6cqw 0 0;
+  overflow: hidden;
+  transition: transform 300ms ease-out;
+  span {
+    display: flex;
+    align-items: center;
+    height: 4.5cqw;
+    background: #fffefa;
+    color: #c1bfb8;
+    &::before {
+      content: "";
+      width: 1.2cqw;
+      height: 1.2cqw;
+      margin-left: 2cqw;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow:
+        2.1cqw 0,
+        4.2cqw 0;
+    }
+  }
+  img {
+    width: 100%;
+  }
+}
+
+@media (max-width: 740px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+  .project-card :is(h2, h3) {
+    margin-top: 1.25rem;
   }
 }

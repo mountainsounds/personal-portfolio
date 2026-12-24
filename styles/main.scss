@@ -1,31 +1,9 @@
-// Shared
 @use "./shared/base";
-// Components
-@use "./components/asideNav";
 @use "./components/header";
 @use "./components/footer";
-
-// Pages
 @use "./pages/homePage";
-@use "./pages/about";
 @use "./pages/projects";
-@use "./pages/projectDetail";
-@use "./pages/skills";
+@use "./pages/about";
 @use "./pages/contact";
-
-// Media queries load last so their overrides win the cascade.
-@use "./mediaQueries/main" as mediaQueries;
-
-/* All content container => main element */
-main {
-  flex: 1;
-  min-height: 100vh;
-
-  /* Column flex so the footer hugs the bottom even when content is short. */
-  display: flex;
-  flex-direction: column;
-}
-
-main > .site-footer {
-  margin-top: auto;
-}
+@use "./pages/skills";
+@use "./pages/projectDetail";

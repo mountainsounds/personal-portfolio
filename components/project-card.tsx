@@ -1,44 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { Arrow } from "@/components/icons";
 import type { Project } from "@/content/projects";
 
-// Show a few representative technologies on the card; the detail page lists all.
-const CARD_STACK_COUNT = 4;
-
-export default function ProjectCard({ project }: { project: Project }) {
-  const { slug, title, tagline, year, cardImage, cardAlt, stack } = project;
-  const shownStack = stack.slice(0, CARD_STACK_COUNT);
-  const extraCount = stack.length - shownStack.length;
-
+export default function ProjectCard({
+  project,
+  featured = false,
+}: {
+  project: Project;
+  featured?: boolean;
+}) {
+  const { slug, title, tagline, cardImage, cardAlt } = project;
+  const Heading = featured ? "h3" : "h2";
   return (
-    <Link href={`/projects/${slug}`} className="work__card">
-      <div className="work__card--media">
-        <Image
-          src={cardImage}
-          alt={cardAlt}
-          sizes="(max-width: 900px) 100vw, 45vw"
-        />
+    <Link href={`/projects/${slug}`} className="project-card">
+      <div className={`project-card__art project-card__art--${slug}`}>
+        <div className="project-card__window">
+          <span aria-hidden="true" />
+          <Image
+            src={cardImage}
+            alt={cardAlt}
+            loading={featured ? "lazy" : "eager"}
+            sizes={
+              featured
+                ? "(max-width: 740px) 80vw, (max-width: 1365px) 38vw, 495px"
+                : "(max-width: 740px) 80vw, (max-width: 1079px) 38vw, 325px"
+            }
+          />
+        </div>
       </div>
-
-      <div className="work__card--body">
-        <span className="work__card--year">{year}</span>
-        <h2 className="work__card--title">{title}</h2>
-        <p className="work__card--tagline">{tagline}</p>
-
-        <ul className="work__card--stack" aria-label="Technologies">
-          {shownStack.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-          {extraCount > 0 && (
-            <li className="work__card--stack__more">+{extraCount}</li>
-          )}
-        </ul>
-
-        <span className="work__card--cta">
-          View project <span aria-hidden="true">→</span>
-        </span>
-      </div>
+      <Heading>
+        {title} <Arrow direction="up-right" />
+      </Heading>
+      <p>{tagline}</p>
     </Link>
   );
 }

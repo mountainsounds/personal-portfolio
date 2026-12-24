@@ -5,11 +5,10 @@ on Vercel at [mtnsounds.com](https://mtnsounds.com).
 
 ## Stack
 
-- **Next.js 16** (App Router, server components; client islands only for the
-  hamburger nav, typing effect, and contact form)
+- **Next.js 16** with the App Router. Only the contact form needs a client component.
 - **React 19**, **TypeScript** (strict)
-- **Sass** — global stylesheets in `styles/` (`@use` modules); page theming via
-  `#body-<page>` / `#sideNav-<page>` / `#header-<page>` id hooks
+- **Sass** modules in `styles/`. Each component or page keeps its responsive styles in the same file.
+- **Newsreader** and **DM Sans** from Fontsource. The Latin variable fonts and their licenses live in `app/fonts/`.
 - **Vitest** for the contact API suite, **ESLint 9** (flat config) + **Prettier**
 
 ## Layout
@@ -47,10 +46,10 @@ live in `lib/contact.ts` and are covered by `tests/contact.test.ts`.
 
 Configuration (see `.env.local.example`):
 
-| Variable | Purpose |
-| --- | --- |
-| `RESEND_API_KEY` | Resend API key (server-only) |
-| `RESEND_FROM_EMAIL` | Verified from-address, e.g. `Zack Sawyer <notifications@mtnsounds.com>` |
+| Variable               | Purpose                                                                                                                     |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`       | Resend API key (server-only)                                                                                                |
+| `RESEND_FROM_EMAIL`    | Verified from-address, e.g. `Zack Sawyer <notifications@mtnsounds.com>`                                                     |
 | `CONTACT_NOTIFY_EMAIL` | Optional override for where messages land (defaults to mountainsounds15@gmail.com; use `delivered@resend.dev` when testing) |
 
 Copy `.env.local.example` to `.env.local` for local development. The same
