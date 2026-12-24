@@ -3,9 +3,10 @@
 import { useState } from "react";
 
 import { Arrow } from "@/components/icons";
+import SentMark from "@/components/sent-mark";
 import { FIELD_LIMITS } from "@/lib/contact";
 
-type Status = "idle" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -13,14 +14,14 @@ export default function ContactForm() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot — humans never see or fill this
-  const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
+  const sending = status === "sending";
+  const sent = status === "sent";
 
   async function sendEmail(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (sending) return;
-    setSending(true);
-    setStatus("idle");
+    if (sending || sent) return;
+    setStatus("sending");
 
     try {
       const res = await fetch("/api/contact", {
@@ -46,13 +47,18 @@ export default function ContactForm() {
       }
     } catch {
       setStatus("error");
-    } finally {
-      setSending(false);
     }
   }
 
   return (
-    <form onSubmit={sendEmail} id="contact-form" className="contact__form">
+    <form
+      onSubmit={sendEmail}
+      onChange={() => {
+        if (sent) setStatus("idle");
+      }}
+      id="contact-form"
+      className="contact__form"
+    >
       <label htmlFor="name">Name</label>
       <input
         type="text"
@@ -61,6 +67,7 @@ export default function ContactForm() {
         autoComplete="name"
         maxLength={FIELD_LIMITS.name}
         value={name}
+        readOnly={sending}
         onChange={(e) => setName(e.target.value)}
         required
       />
@@ -72,6 +79,7 @@ export default function ContactForm() {
         autoComplete="email"
         maxLength={FIELD_LIMITS.email}
         value={email}
+        readOnly={sending}
         onChange={(e) => setEmail(e.target.value)}
         required
       />
@@ -84,6 +92,7 @@ export default function ContactForm() {
         id="subject"
         maxLength={FIELD_LIMITS.subject}
         value={subject}
+        readOnly={sending}
         onChange={(e) => setSubject(e.target.value)}
       />
       <label htmlFor="message">Message</label>
@@ -92,6 +101,7 @@ export default function ContactForm() {
         id="message"
         maxLength={FIELD_LIMITS.message}
         value={message}
+        readOnly={sending}
         onChange={(e) => setMessage(e.target.value)}
         required
       ></textarea>
@@ -115,8 +125,14 @@ export default function ContactForm() {
           onChange={(e) => setWebsite(e.target.value)}
         />
       </div>
-      <button type="submit" className="button" disabled={sending}>
-        {sending ? "Sending…" : "Send message"} <Arrow direction="up-right" />
+      <button
+        type="submit"
+        className="button"
+        disabled={sending || sent}
+        data-sent={sent}
+      >
+        {sending ? "Sending…" : sent ? "Message sent" : "Send message"}
+        {sent ? <SentMark /> : <Arrow direction="up-right" />}
       </button>
       <p
         className={
