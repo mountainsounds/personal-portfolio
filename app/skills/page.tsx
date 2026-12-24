@@ -19,9 +19,9 @@ export default function SkillsPage() {
           Skills<span className="period">.</span>
         </h1>
         <p>
-          I’ve spent more than four years as a full-stack engineer at HubSpot. I
-          build the interface you see in the browser and take my turn on call
-          for the services behind it.
+          I’ve been at HubSpot for more than four years, most recently as a
+          Senior II engineer. I work on the web interface and take my turn on
+          call for the services behind it.
         </p>
       </header>
 

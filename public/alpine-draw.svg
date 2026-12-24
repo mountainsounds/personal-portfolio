@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1536 1024" fill="none" stroke="#221e1a" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The coordinates match the 1536 by 1024 climbing print. -->
+  <defs>
+    <linearGradient id="alloy" x2=".7" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ece8dc"/>
+      <stop offset=".28" stop-color="#797b78"/>
+      <stop offset=".53" stop-color="#d5d6d2"/>
+      <stop offset=".84" stop-color="#929593"/>
+      <stop offset="1" stop-color="#f7f3e9"/>
+    </linearGradient>
+    <path id="spine" d="M-7.9 17.35l-.42 1.92c-.45 2.95 2.88 4.17 6.6 4.63C4.1 24.6 7 22.3 6.7 18.1L4.22 4.47C3.58 1.47 2.4.2-.61.2-3.7.2-4.18 2.4-4.55 4.3"/>
+    <g id="wiregate">
+      <path d="M-4.65 3.85l-3.5 14.82q.4.94 1.08.1L-3.4 4.3" stroke-width="1.15"/>
+      <path d="M-4.65 3.85l-3.5 14.82" stroke="#faf7ea" stroke-width=".44"/>
+      <use xlink:href="#spine" stroke-width="3.65"/>
+      <use xlink:href="#spine" stroke="url(#alloy)" stroke-width="2.26"/>
+      <path d="M.1-.4Q3-.2 3.9 3.8L6.7 18M-7.6 20.3q1.3 3.2 8.9 2.8" stroke="#fffdf3" stroke-width=".65"/>
+      <path d="M4.6 9.1l1.35 8.51M-8.25 18.7l.97.22" stroke-width=".62"/>
+      <circle cx="-4.3" cy="4" r=".5" fill="#221e1a"/>
+    </g>
+    <path id="runner" d="M900.1 774.1Q871 824.2 830.4 879.4q-.7 2.1 2.55 1.66Q874.8 827 902 775.45q.6-2-1.9-1.35Z"/>
+    <!-- The climber's strand passes in front of the gate. The lower strand passes behind the basket. -->
+    <mask id="rope">
+      <path fill="white" stroke="none" d="M800 860h55v60h-55z"/>
+      <path d="M824 868v18l-1 6" stroke="black" stroke-width="6.6"/>
+    </mask>
+  </defs>
+
+  <!-- The narrow seam hides the head of the cam. -->
+  <use xlink:href="#wiregate" transform="translate(901 776) rotate(211)" />
+  <path fill="#282523" stroke="none" d="M938 692l-1.2 5.8-2.5 8.1-1.8 8.7 3.9-6.2 3 1.3.9-2.3 5.5-4.8-2.3-1.6 1.7-6.4-3.6 1.9z"/>
+  <g transform="translate(940 701) rotate(27)">
+    <path d="M-3.6-2l.2 13M3-3l.75 14" stroke-width=".82"/>
+    <path d="M0-2v24" stroke-width="3.7"/>
+    <path d="M-.65.7v20.6" stroke="#908c7e" stroke-width=".77"/>
+    <path d="M-6.7 9q2.4-1.3 6.7-.05t6.7-.05l-.2 1.9q-6.6 3.3-13.2-.05Z" fill="#3a3733" stroke-width=".9"/>
+    <path d="M-5.7 9.3l5.1.97 5.4-.52" stroke="#d9d2ba" stroke-width=".59"/>
+    <path d="M0 21C-6.9 28.4-5.7 35.1 0 35.1S6.9 28.4 0 21Z" stroke-width="2.05"/>
+    <path d="M-.36 21.8C-6.4 28.8-5.3 34.6 0 34.5S6.5 28.2.2 21.6" stroke="#c9c6bd" stroke-width=".8"/>
+    <path d="M-1.63 18h3.26l1.1 6H-2.7Z" fill="#343437" stroke-width=".7"/>
+    <path d="M-1.5 34.1l.2 28.1q1.9 2.3 3.9-.2l-1-28.3Z" fill="#c38b32" stroke-width="1"/>
+    <path d="M-.38 34.3l.54 27" stroke="#ffe39b" stroke-width="1.18"/>
+    <path d="M-1.3 39.8l2.5-.2m-2.5 2l2.5-.2m-2.4 2l2.4-.3m-2.5 2l2.6-.3m-2.6 2.1l2.6-.4" stroke-width=".57"/>
+  </g>
+
+  <use xlink:href="#runner" transform="translate(1.5 2.8)" stroke-width="4" stroke-opacity=".21"/>
+  <use xlink:href="#runner" stroke-width="3.45"/>
+  <use xlink:href="#runner" stroke="#efead9" stroke-width="1.75"/>
+  <path d="M899.9 776.5l-8.5 14.3m-56 83.3l9.4-13.5" stroke="#b99656" stroke-width=".78" stroke-dasharray="1 1.22"/>
+  <g mask="url(#rope)">
+    <use xlink:href="#wiregate" transform="translate(831.9 879) rotate(32)" />
+  </g>
+</svg>

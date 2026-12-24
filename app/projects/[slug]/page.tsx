@@ -44,26 +44,14 @@ export default async function ProjectDetailPage({
             </p>
             <h1>{project.title}</h1>
             <p className="project__tagline">{project.tagline}</p>
-            <div className="project__links">
-              <a
-                className="button"
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit site <Arrow direction="up-right" />
-              </a>
-              {project.sourceUrl && (
-                <a
-                  className="text-link"
-                  href={project.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Source code <Arrow direction="up-right" />
-                </a>
-              )}
-            </div>
+            <a
+              className="button"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit site <Arrow direction="up-right" />
+            </a>
           </div>
           <a
             className="screenshot"

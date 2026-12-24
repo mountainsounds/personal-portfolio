@@ -17,7 +17,7 @@ export default function HomePage() {
             Zack Sawyer<span className="period">.</span>
           </h1>
           <p>
-            I’m a software engineer at{" "}
+            I’m a senior full-stack engineer at{" "}
             <Link href="/skills" className="inline-link">
               HubSpot
             </Link>
@@ -30,13 +30,14 @@ export default function HomePage() {
             <SocialLinks />
           </div>
         </div>
-        <Image
-          className="hero__art"
-          src={climber}
-          sizes="(max-width: 740px) 100vw, (max-width: 1340px) 50vw, 670px"
-          alt="A climber in a red shirt reaching for a hold high above an alpine valley."
-          preload
-        />
+        <div className="hero__art">
+          <Image
+            src={climber}
+            sizes="(max-width: 740px) 100vw, (max-width: 1340px) 50vw, 670px"
+            alt="A climber in a red shirt reaches up a granite ridge. The orange rope runs through an alpine draw on a cam below him."
+            preload
+          />
+        </div>
       </section>
 
       <section className="selected" aria-labelledby="selected-title">
@@ -50,7 +51,7 @@ export default function HomePage() {
           {projects
             .filter((project) => project.featured)
             .map((project) => (
-              <ProjectCard key={project.slug} project={project} featured />
+              <ProjectCard key={project.slug} project={project} onHomePage />
             ))}
         </div>
       </section>

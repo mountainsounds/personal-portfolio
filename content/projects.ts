@@ -3,6 +3,9 @@ import type { StaticImageData } from "next/image";
 import algoSearchFound from "@/public/projects/algo-search-found.jpg";
 import algoSearchNotebook from "@/public/projects/algo-search-notebook.jpg";
 import algoSieve from "@/public/projects/algo-sieve.jpg";
+import millarcFrame from "@/public/projects/millarc-frame.jpg";
+import millarcHome from "@/public/projects/millarc-home.jpg";
+import millarcScale from "@/public/projects/millarc-scale.jpg";
 import portfolioCurrent from "@/public/projects/portfolio-current.jpg";
 import portfolioHome from "@/public/projects/portfolio-home.jpg";
 import portfolioSkills from "@/public/projects/portfolio-skills.jpg";
@@ -24,24 +27,73 @@ export type Project = {
   highlights: { title: string; body: string }[];
   gallery: { src: StaticImageData; alt: string; caption: string }[];
   liveUrl: string;
-  sourceUrl?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "mareva-millarc",
+    featured: true,
+    title: "Mareva Millarc",
+    tagline:
+      "A gallery of Mareva’s abstract paintings. You can try out a frame and see how a piece would look above a sofa.",
+    year: "2026",
+    role: "Design and development",
+    cardImage: millarcHome,
+    cardAlt:
+      "A row of abstract paintings beneath Mareva Millarc’s name on the gallery home page.",
+    overview: [
+      "Mareva paints in Middletown Springs, Vermont. I built a site where you can browse her work by year, see what’s available and ask her about a particular painting.",
+      "It’s easy to lose track of size when you’re looking at art on a phone. A small study on paper can fill just as much of the screen as a large canvas.",
+    ],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Drizzle ORM",
+      "Neon Postgres",
+      "Vercel Blob",
+      "Vitest",
+      "Playwright",
+    ],
+    highlights: [
+      {
+        title: "A sofa for scale",
+        body: "In the first version, the paintings hung over a bench. Mareva suggested a sofa instead. The preview uses the dimensions of each piece, including the frame if you’ve chosen one. Taller paintings hang a little higher so the bottom edge clears the back of the sofa.",
+      },
+      {
+        title: "Keeping the gallery up to date",
+        body: "Mareva has a private side of the site where she can add a painting, move it next to another one or mark it sold. She can also read the notes people send about her work.",
+      },
+    ],
+    gallery: [
+      {
+        src: millarcFrame,
+        alt: "Mareva’s painting Saudade in a natural wood frame beside the painting’s dimensions.",
+        caption: "Saudade in a wood frame. The canvas is 24 by 20 inches.",
+      },
+      {
+        src: millarcScale,
+        alt: "The same framed painting shown to scale on a wall above a sofa.",
+        caption: "The same piece with a little more of the room in view.",
+      },
+    ],
+    liveUrl: "https://marevamillarc.com/",
+  },
   {
     slug: "wolk-for-senate",
     featured: true,
     title: "Wolk for Senate",
     tagline:
-      "A website for Dave Wolk’s Vermont Senate campaign, with a little less paperwork for the people counting donations.",
+      "A site for Dave Wolk’s Vermont Senate campaign, from his introduction to the fine print on the donation form.",
     year: "2026",
     role: "Design and full-stack development",
     cardImage: wolkHome,
     cardAlt:
       "Dave Wolk’s portrait beside the headline “A steady hand for Rutland.”",
     overview: [
-      "Dave Wolk ran for Vermont State Senate as an Independent in Rutland County in 2026. I designed and built his campaign site.",
-      "The green is Castleton green. Dave was president of the university, and I wanted that bit of his history on the page. I paired it with warm white paper and serif headlines and kept the copy in Dave’s own voice. I checked every page against WCAG.",
+      "I worked on Dave Wolk’s site for his 2026 run for Vermont State Senate. He ran as an Independent in Rutland County.",
+      "Dave was president of Castleton University, so the green on the site is Castleton green. The words are in Dave’s voice. I used serif headlines on a warm white background and checked each page against WCAG.",
     ],
     stack: [
       "Next.js 16",
@@ -62,7 +114,7 @@ export const projects: Project[] = [
       },
       {
         title: "After the charge",
-        body: "Someone on the campaign has to account for every dollar. I gave the team a password-protected page where they can download a CSV with the columns in the exact order Vermont’s filing uses. No one has to type a donor’s address twice.",
+        body: "The campaign team can download a CSV of contributions from a password-protected page. The columns match Vermont’s filing form, which saves someone the trouble of typing all those names and addresses a second time.",
       },
     ],
     gallery: [
@@ -81,7 +133,6 @@ export const projects: Project[] = [
   },
   {
     slug: "algo",
-    featured: true,
     title: "algo.",
     tagline:
       "Five algorithms you can pause and step through, with the exact line of code behind each move.",
@@ -123,7 +174,6 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://algo.mtnsounds.com/",
-    sourceUrl: "https://github.com/mountainsounds/sieveAlgoDemo",
   },
   {
     slug: "personal-portfolio",
@@ -163,7 +213,6 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://mtnsounds.com/",
-    sourceUrl: "https://github.com/mountainsounds/personal-portfolio",
   },
 ];
 

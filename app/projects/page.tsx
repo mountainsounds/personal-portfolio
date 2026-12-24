@@ -7,7 +7,7 @@ import { projects } from "@/content/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "A Vermont Senate campaign, five animated algorithms, and the history of mtnsounds.com.",
+    "Mareva Millarc’s gallery, a Vermont Senate campaign, five animated algorithms, and the history of mtnsounds.com.",
 };
 
 export default function ProjectsPage() {
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
         </h1>
         <p>Things I’ve built outside of HubSpot.</p>
       </header>
-      <div className="project-grid project-grid--all">
+      <div className="project-grid">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

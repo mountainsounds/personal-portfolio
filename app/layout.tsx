@@ -20,11 +20,11 @@ const serif = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mtnsounds.com"),
   title: {
-    default: "Zack Sawyer | Software engineer and climber",
+    default: "Zack Sawyer | Senior full-stack engineer and climber",
     template: "%s | Zack Sawyer",
   },
   description:
-    "I’m Zack Sawyer, a full-stack engineer at HubSpot and a former climbing guide from Vermont. Here’s what I build after work.",
+    "I’m Zack Sawyer, a senior full-stack engineer at HubSpot and a former climbing guide from Vermont. Here’s what I build after work.",
   twitter: { card: "summary_large_image" },
 };
 

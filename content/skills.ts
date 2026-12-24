@@ -2,13 +2,13 @@ export const pipelineStages = [
   {
     name: "Interface",
     blurb:
-      "I build features in a front end that many teams share. A change to a component has to work everywhere it’s used.",
+      "Several teams share the same front end. Part of my job is checking how a change to one component affects the other places we use it.",
     techs: ["React", "TypeScript"],
   },
   {
     name: "Services",
     blurb:
-      "I write the APIs that respond while you wait and the jobs that keep running after you close the tab.",
+      "I work on APIs and on background jobs that keep running after you close the tab.",
     techs: ["Java", "Dropwizard"],
   },
   {

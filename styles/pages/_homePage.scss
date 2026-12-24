@@ -25,10 +25,20 @@
 }
 
 .hero__art {
+  position: relative;
   width: 104%;
-  max-width: none;
   mix-blend-mode: multiply;
   filter: contrast(1.04);
+  img {
+    width: 100%;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/alpine-draw.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
 }
 
 .selected {

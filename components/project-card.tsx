@@ -6,13 +6,13 @@ import type { Project } from "@/content/projects";
 
 export default function ProjectCard({
   project,
-  featured = false,
+  onHomePage = false,
 }: {
   project: Project;
-  featured?: boolean;
+  onHomePage?: boolean;
 }) {
   const { slug, title, tagline, cardImage, cardAlt } = project;
-  const Heading = featured ? "h3" : "h2";
+  const Heading = onHomePage ? "h3" : "h2";
   return (
     <Link href={`/projects/${slug}`} className="project-card">
       <div className={`project-card__art project-card__art--${slug}`}>
@@ -21,12 +21,8 @@ export default function ProjectCard({
           <Image
             src={cardImage}
             alt={cardAlt}
-            loading={featured ? "lazy" : "eager"}
-            sizes={
-              featured
-                ? "(max-width: 740px) 80vw, (max-width: 1365px) 38vw, 495px"
-                : "(max-width: 740px) 80vw, (max-width: 1079px) 38vw, 325px"
-            }
+            loading={onHomePage ? "lazy" : "eager"}
+            sizes="(max-width: 740px) 80vw, (max-width: 1365px) 38vw, 495px"
           />
         </div>
       </div>
