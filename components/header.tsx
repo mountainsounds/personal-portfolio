@@ -16,7 +16,23 @@ export default function Header({ page }: { page: PageId }) {
     <header className="header">
       <Link href="/" className="wordmark" aria-label="mtnsounds home">
         <svg viewBox="0 0 62 41" width="49" height="33" aria-hidden="true">
-          <circle cx="45" cy="10" r="9" fill="var(--accent)" />
+          <mask id="wordmark-phase">
+            <rect width="62" height="41" fill="white" />
+            <circle
+              className="wordmark__shadow"
+              cx="50"
+              cy="6"
+              r="8.2"
+              fill="black"
+            />
+          </mask>
+          <circle
+            className="wordmark__sun"
+            cx="45"
+            cy="10"
+            r="9"
+            mask="url(#wordmark-phase)"
+          />
           <path
             fill="currentColor"
             fillRule="evenodd"
