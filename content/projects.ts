@@ -92,8 +92,8 @@ export const projects: Project[] = [
     cardAlt:
       "Dave Wolk’s portrait beside the headline “A steady hand for Rutland.”",
     overview: [
-      "I worked on Dave Wolk’s site for his 2026 run for Vermont State Senate. He ran as an Independent in Rutland County.",
-      "Dave was president of Castleton University, so the green on the site is Castleton green. The words are in Dave’s voice. I used serif headlines on a warm white background and checked each page against WCAG.",
+      "Dave Wolk had more than fifty years of public service behind him when he ran for Vermont State Senate in 2026. Rutland County voters could read through his record or go straight to the three issues he wanted to tackle first.",
+      "On the home page, Dave explains in his own words why he ran as an Independent. The green behind his initials comes from Castleton University, where he served as president. I paired it with serif headlines on a warm white background and checked each page against WCAG.",
     ],
     stack: [
       "Next.js 16",
@@ -109,19 +109,19 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        title: "Before the charge",
-        body: "The server checks the $1,940 cap per person before charging a card. At the $100 threshold, it requires the donor’s name and address. It also checks that every donor has agreed to all three statements on the form.",
+        title: "Making a donation",
+        body: "At the $100 threshold, the form requires the donor’s name and address. Before charging the card, the server checks the $1,940 limit per person and makes sure the donor has agreed to all three statements on the form.",
       },
       {
-        title: "After the charge",
-        body: "The campaign team can download a CSV of contributions from a password-protected page. The columns match Vermont’s filing form, which saves someone the trouble of typing all those names and addresses a second time.",
+        title: "When it’s time to file",
+        body: "The campaign team can download a CSV of contributions from a password-protected page. The columns follow the order on Vermont’s filing form, so nobody has to type all those names and addresses a second time.",
       },
     ],
     gallery: [
       {
         src: wolkPriorities,
         alt: "Dave talking with two people outside a brick building on the Priorities page.",
-        caption: "Dave opens with the three issues he wants to tackle first.",
+        caption: "Dave’s introduction to the Priorities page.",
       },
       {
         src: wolkDonate,
@@ -142,22 +142,22 @@ export const projects: Project[] = [
     cardAlt:
       "Highlighted code beside a number grid as the Sieve of Eratosthenes crosses out multiples of two.",
     overview: [
-      "In 2021 I wrote a little JavaScript animation of the Sieve of Eratosthenes. It had a peculiar bug. If you hit Reset halfway through, the old sieve kept crossing out numbers on the new grid.",
-      "I rebuilt it in 2026 with TypeScript, Vite and no framework. Binary search, insertion sort, merge sort and quicksort have since joined the sieve. Each move gets a short explanation and a highlight in the code.",
+      "It’s hard to watch an animation and read the code at the same time. Pause the Sieve of Eratosthenes as it crosses out 24 and you can see both the calculation (2 × 12) and the line of code that did the work.",
+      "In 2021, the sieve was the whole project. The 2026 rewrite uses TypeScript and Vite without a framework. You can now follow binary search, insertion sort, merge sort and quicksort the same way, with a short explanation at each step.",
     ],
     stack: ["Vite 7", "TypeScript", "PrismJS", "Vitest", "Vercel"],
     highlights: [
       {
-        title: "Getting Reset to work",
-        body: "The first version slept between trips around the loop. Reset cleared the screen, but it couldn’t stop the loop. Now each algorithm writes out a list of steps. A small player takes care of the timing, so you can pause on a single comparison or start over whenever you like.",
+        title: "The sieve that wouldn’t stop",
+        body: "In the original JavaScript demo, Reset cleared the grid but left the loop running. After a short pause, the old sieve would carry on crossing out numbers on the new grid. Now each algorithm returns a list of steps. A separate player handles the timing, so you can stop at any step.",
       },
       {
-        title: "One step, three languages",
+        title: "Keeping your place",
         body: "A swap might take one line in Python and three in Java. Each listing maps the same step to its own lines, so you can switch between JavaScript, Python and Java without losing your place.",
       },
       {
         title: "The lonely brace",
-        body: "On a phone, the browser would sometimes wrap a single closing brace onto a line of its own. I wrote a small line breaker that scores the possible breaks and keeps related pieces of code together.",
+        body: "On a phone, the browser would sometimes leave a closing brace all alone on the next line. I wrote a small line breaker that scores the possible places to wrap the code and keeps related pieces together.",
       },
     ],
     gallery: [
@@ -179,24 +179,28 @@ export const projects: Project[] = [
     slug: "personal-portfolio",
     title: "mtnsounds.com",
     tagline:
-      "I started this site while learning to code in 2021. Here’s what’s changed since that first page.",
+      "This site started as a single page of handwritten HTML in 2021. Here’s how it’s changed since then.",
     year: "2021–2026",
     role: "Design and development",
     cardImage: portfolioCurrent,
     cardAlt:
       "The current home page, with an ink drawing of a climber reaching for a hold.",
     overview: [
-      "The first version was a single page of HTML I wrote by hand. Somewhere along the way it became a React app. In 2026 I rebuilt it with the Next.js App Router, React 19 and TypeScript.",
+      "When I was learning to code, the site itself was the project. These days, the home page gives you a couple of examples of my work and a way to get in touch.",
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Sass", "Resend", "Vercel"],
     highlights: [
       {
         title: "Climber, coder, coach",
-        body: "The old home page typed those words one letter at a time. You had to wait around to get the whole story. Turns out two sentences do the job, and there’s room for a couple of projects underneath.",
+        body: "The old home page typed those words one letter at a time. If you came looking for a software engineer, you had to wait for “Climber” to finish. Turns out two sentences do the job.",
+      },
+      {
+        title: "Back to HTML",
+        body: "That first page grew into a React app. The 2026 version uses the Next.js App Router with React 19 and TypeScript. Next.js builds each page ahead of time, so your browser still gets a page of HTML.",
       },
       {
         title: "Straight to my inbox",
-        body: "Next.js builds each page ahead of time. The contact form is the only component that needs its own client-side code. Resend emails me your note with your address in the reply field. I can hit Reply, and the site doesn’t need a database.",
+        body: "The contact form is the only part of the site that needs its own client-side code. Resend emails me your note with your address in the reply field. The conversation stays in email, so the site doesn’t need a database.",
       },
     ],
     gallery: [
@@ -209,7 +213,7 @@ export const projects: Project[] = [
         src: portfolioSkills,
         alt: "The previous Skills page with four stages from interface to analytics on a dark teal background.",
         caption:
-          "The old Skills page followed a feature through the systems I work on at HubSpot.",
+          "The old Skills page followed a feature through the systems behind it at HubSpot.",
       },
     ],
     liveUrl: "https://mtnsounds.com/",
