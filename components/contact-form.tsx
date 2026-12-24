@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 
+import { Arrow } from "@/components/icons";
+import SentMark from "@/components/sent-mark";
 import { FIELD_LIMITS } from "@/lib/contact";
 
-type Status = "idle" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -12,14 +14,14 @@ export default function ContactForm() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot — humans never see or fill this
-  const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
+  const sending = status === "sending";
+  const sent = status === "sent";
 
   async function sendEmail(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (sending) return;
-    setSending(true);
-    setStatus("idle");
+    if (sending || sent) return;
+    setStatus("sending");
 
     try {
       const res = await fetch("/api/contact", {
@@ -45,66 +47,61 @@ export default function ContactForm() {
       }
     } catch {
       setStatus("error");
-    } finally {
-      setSending(false);
     }
   }
 
   return (
-    <form onSubmit={sendEmail} id="contact-form" className="contact__form">
-      <div className="contact__form--header">
-        <h1>Get in touch</h1>
-        <p>Send a note &mdash; it lands straight in my inbox.</p>
-      </div>
-      <label className="sr-only" htmlFor="name">
-        Name
-      </label>
+    <form
+      onSubmit={sendEmail}
+      onChange={() => {
+        if (sent) setStatus("idle");
+      }}
+      id="contact-form"
+      className="contact__form"
+    >
+      <label htmlFor="name">Name</label>
       <input
         type="text"
-        placeholder="Name"
         name="name"
         id="name"
         autoComplete="name"
         maxLength={FIELD_LIMITS.name}
         value={name}
+        readOnly={sending}
         onChange={(e) => setName(e.target.value)}
         required
       />
-      <label className="sr-only" htmlFor="email">
-        Email
-      </label>
+      <label htmlFor="email">Email</label>
       <input
         type="email"
-        placeholder="Email"
         name="email"
         id="email"
         autoComplete="email"
         maxLength={FIELD_LIMITS.email}
         value={email}
+        readOnly={sending}
         onChange={(e) => setEmail(e.target.value)}
         required
       />
-      <label className="sr-only" htmlFor="subject">
-        Subject
+      <label htmlFor="subject">
+        Subject <span>Optional</span>
       </label>
       <input
         type="text"
-        placeholder="Subject"
         name="subject"
         id="subject"
         maxLength={FIELD_LIMITS.subject}
         value={subject}
+        readOnly={sending}
         onChange={(e) => setSubject(e.target.value)}
       />
-      <label className="sr-only" htmlFor="message">
-        Message
-      </label>
+      <label htmlFor="message">Message</label>
       <textarea
         name="message"
         id="message"
-        placeholder="Message"
         maxLength={FIELD_LIMITS.message}
         value={message}
+        readOnly={sending}
         onChange={(e) => setMessage(e.target.value)}
         required
       ></textarea>
@@ -128,24 +125,31 @@ export default function ContactForm() {
           onChange={(e) => setWebsite(e.target.value)}
         />
       </div>
-      <input
+      <button
         type="submit"
-        value={sending ? "Sending..." : "Send message"}
-        disabled={sending}
-      />
-      <p
-        className={`contact__form--status${status === "error" ? " contact__form--status-error" : ""}`}
-        role="status"
-        aria-live="polite"
+        className="button"
+        disabled={sending || sent}
+        data-sent={sent}
       >
-        {status === "sent" &&
-          "Message sent — thanks! I'll get back to you soon."}
+        {sending ? "Sending…" : sent ? "Message sent" : "Send message"}
+        {sent ? <SentMark /> : <Arrow direction="up-right" />}
+      </button>
+      <p
+        className={
+          status === "error"
+            ? "contact__status contact__status--error"
+            : "contact__status"
+        }
+        role="status"
+      >
+        {status === "sent" && "Thanks for writing. Your message is on its way."}
         {status === "error" && (
           <>
-            Something went wrong sending that. Email me instead:{" "}
-            <a href="mailto:mountainsounds15@gmail.com">
+            Your message didn’t send. Please try again or email me at{" "}
+            <a className="inline-link" href="mailto:mountainsounds15@gmail.com">
               mountainsounds15@gmail.com
             </a>
+            .
           </>
         )}
       </p>

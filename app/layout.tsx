@@ -1,58 +1,48 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 
 import "@/styles/main.scss";
 
-/* One type system, three voices: Sans for body, Serif for display
-   titles, Mono for the small technical labels. */
-const ibmPlexSans = IBM_Plex_Sans({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-ibm-plex-sans",
+const sans = localFont({
+  src: "./fonts/dm-sans.woff2",
+  weight: "100 1000",
+  variable: "--font-sans",
 });
 
-const ibmPlexSerif = IBM_Plex_Serif({
-  weight: "600",
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-ibm-plex-serif",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  weight: "500",
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-ibm-plex-mono",
+const serif = localFont({
+  src: "./fonts/newsreader.woff2",
+  weight: "200 800",
+  variable: "--font-serif",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mtnsounds.com"),
   title: {
-    default: "Zack Sawyer",
+    default: "Zack Sawyer | Senior full-stack engineer and climber",
     template: "%s | Zack Sawyer",
   },
   description:
-    "Portfolio of Zack Sawyer — software developer, climber, and outdoor enthusiast.",
-  twitter: {
-    card: "summary_large_image",
-  },
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
+    "I’m Zack Sawyer, a senior full-stack engineer at HubSpot and a former climbing guide from Vermont. Here’s what I build after work.",
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${ibmPlexSans.variable} ${ibmPlexSerif.variable} ${ibmPlexMono.variable}`}
-      >
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply a saved choice before the browser paints the page. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const theme = localStorage.getItem("theme");
+              if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+            } catch {}`,
+          }}
+        />
+      </head>
+      <body className={`${sans.variable} ${serif.variable}`}>{children}</body>
     </html>
   );
 }

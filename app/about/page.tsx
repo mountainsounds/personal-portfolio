@@ -1,60 +1,77 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
+import { Arrow } from "@/components/icons";
 import SiteShell from "@/components/site-shell";
 import climbingProfile from "@/public/climbingprofile.jpeg";
 
 export const metadata: Metadata = {
   title: "About",
+  description:
+    "I grew up in Vermont and worked as a climbing guide before I learned to write software. These days I’m an engineer at HubSpot.",
 };
 
 export default function AboutPage() {
   return (
     <SiteShell page="about">
-      <section id="about-me">
-        <header className="about__intro">
-          <p className="about__intro--eyebrow">Climbing &amp; code</p>
-          <h1 className="about__intro--title">About me</h1>
-        </header>
-        <div className="about-me__columns">
-          <div className="about-me__img">
-            <Image src={climbingProfile} alt="Picture of the author climbing" />
-          </div>
-          <div className="about-me__content">
-            <p className="about-me__content--para">
-              Growing up in rural Vermont, I enjoyed New England&apos;s simple
-              pleasures and more maple syrup than is probably good for one.
-              While attaining a degree in Philosophy, far from the hills and
-              granite cliffs of home, I became a climber. Upon graduating, I
-              pursued training and certification with the American Mountain
-              Guides Association and began to teach, coach, and guide new and
-              experienced climbers alike throughout the U.S.
-            </p>
-            <p className="about-me__content--para">
-              Teaching others to climb, I realized that learning any new skill
-              simply required time, diligent practice, and effective teaching.
-              I began to think about fresh, professional possibilities, and
-              fell upon software development. Solving a bug, or attempting to
-              implement an idea reminded me of the process of succeeding on a
-              hard climb. It required a similar mix of methodical approach,
-              personal style, and often, simply a good night&apos;s sleep!
-            </p>
-            <p className="about-me__content--para">
-              While eagerly exploring this new world, my learning was motivated
-              by building applications that merged these two passions together:
-              climbing and coding. My exposure to software engineering has
-              kindled a broader, more universal desire as well: to address
-              problems and bring some order to a chaotic world, hopefully
-              enriching lives in the process.
-            </p>
-            <p className="about-me__content--para">
-              I hope you enjoy your time here, and please don&apos;t hesitate
-              to get in touch to chat, collaborate, or even spend a few hours
-              climbing happily over warm rock!
-            </p>
-          </div>
+      <article className="about">
+        <h1>
+          About me<span className="period">.</span>
+        </h1>
+        <Image
+          className="about__photo"
+          src={climbingProfile}
+          alt="Zack, barefoot on a sandstone ledge next to a coil of bright green rope."
+          sizes="(max-width: 800px) 100vw, (max-width: 1365px) 68vw, 920px"
+          placeholder="blur"
+          preload
+        />
+        <div className="about__story prose">
+          <p>
+            I grew up in rural Vermont with granite cliffs close by and a steady
+            supply of maple syrup. I didn’t take up climbing until I went off to
+            study philosophy, a long way from the mountains back home.
+          </p>
+          <p>
+            After college I pursued training and certification with the American
+            Mountain Guides Association. I helped build and coach the adult team
+            at{" "}
+            <a
+              className="inline-link"
+              href="https://www.saltpumpclimbing.com/coaching-adult-team-a-final-gladness-part-i/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Salt Pump Climbing Co. (my essay on coaching the adult team)"
+            >
+              Salt Pump Climbing&nbsp;Co.
+            </a>{" "}
+            I also guided around the U.S., spending my summers in Acadia.
+          </p>
+          <p>
+            One of the things I liked about teaching was watching people
+            surprise themselves. With some guidance and time to practice, they’d
+            get up a climb they’d been sure was out of reach.
+          </p>
+          <p>
+            Seeing that happen made the idea of changing careers less daunting.
+            When I started learning to code, climbing gave me plenty of ideas
+            for things to build.
+          </p>
+          <p>
+            These days I’m a full-stack engineer at{" "}
+            <Link className="inline-link" href="/skills">
+              HubSpot
+            </Link>
+            . I still climb. Whether I’m stuck on a move or chasing down a bug,
+            I’m getting better at calling it a day. The problem usually feels a
+            little more doable the next morning.
+          </p>
+          <Link className="button" href="/contact">
+            Get in touch <Arrow />
+          </Link>
         </div>
-      </section>
+      </article>
     </SiteShell>
   );
 }

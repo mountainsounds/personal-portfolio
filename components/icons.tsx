@@ -65,3 +65,26 @@ export function YouTubeIcon() {
     />
   );
 }
+
+export function Arrow({
+  direction = "right",
+}: {
+  direction?: "right" | "up-right" | "left";
+}) {
+  return (
+    <svg
+      className={`arrow arrow--${direction}`}
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+    >
+      <path d="M3 12h17m-7-7 7 7-7 7" />
+    </svg>
+  );
+}

@@ -1,32 +1,50 @@
-import Image from "next/image";
+import Link from "next/link";
 
-import NavLink from "@/components/nav-link";
+import ClimbingPrint from "@/components/climbing-print";
+import { Arrow } from "@/components/icons";
+import ProjectCard from "@/components/project-card";
 import SiteShell from "@/components/site-shell";
-import TypingEffect from "@/components/typing-effect";
-import homeHero from "@/public/homeHero.jpg";
+import SocialLinks from "@/components/social-links";
+import { projects } from "@/content/projects";
 
 export default function HomePage() {
   return (
     <SiteShell page="home">
-      <section id="showcase">
-        {/* next/image instead of a CSS background: AVIF/srcset + blur-up. */}
-        <Image
-          src={homeHero}
-          alt=""
-          fill
-          priority
-          placeholder="blur"
-          sizes="100vw"
-          className="hero-bg"
-        />
-        <div className="showcase__content">
-          <h1 className="showcase__content--title">Zack Sawyer</h1>
-          <TypingEffect />
-          <NavLink
-            src="/projects"
-            name="My Work"
-            className="showcase__content--link"
-          />
+      <section className="hero">
+        <div className="hero__intro">
+          <h1>
+            Zack Sawyer<span className="period">.</span>
+          </h1>
+          <p>
+            I’m a senior full-stack engineer at{" "}
+            <Link href="/skills" className="inline-link">
+              HubSpot
+            </Link>
+            . Before I wrote code for a living, I taught people to climb.
+          </p>
+          <div className="hero__links">
+            <Link href="/about" className="button">
+              More about me <Arrow />
+            </Link>
+            <SocialLinks />
+          </div>
+        </div>
+        <ClimbingPrint />
+      </section>
+
+      <section className="selected" aria-labelledby="selected-title">
+        <div className="selected__heading">
+          <h2 id="selected-title">Selected work</h2>
+          <Link className="text-link" href="/projects">
+            All projects <Arrow />
+          </Link>
+        </div>
+        <div className="project-grid">
+          {projects
+            .filter((project) => project.featured)
+            .map((project) => (
+              <ProjectCard key={project.slug} project={project} onHomePage />
+            ))}
         </div>
       </section>
     </SiteShell>
