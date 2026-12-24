@@ -2,11 +2,20 @@
 
 import { useEffect } from "react";
 
+function isDark() {
+  return getComputedStyle(document.documentElement).colorScheme === "dark";
+}
+
+function syncFavicon() {
+  const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  const path = isDark() ? "/icon-dark.svg" : "/icon.svg";
+  if (icon && new URL(icon.href).pathname !== path) icon.href = path;
+}
+
 function toggleTheme() {
-  const root = document.documentElement;
-  const theme =
-    getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
-  root.dataset.theme = theme;
+  const theme = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  syncFavicon();
   try {
     localStorage.setItem("theme", theme);
   } catch {
@@ -23,9 +32,16 @@ export default function ThemeToggle() {
       } else {
         delete document.documentElement.dataset.theme;
       }
+      syncFavicon();
     }
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    syncFavicon();
+    preference.addEventListener("change", syncFavicon);
     window.addEventListener("storage", syncTabs);
-    return () => window.removeEventListener("storage", syncTabs);
+    return () => {
+      preference.removeEventListener("change", syncFavicon);
+      window.removeEventListener("storage", syncTabs);
+    };
   }, []);
 
   return (
